@@ -29,6 +29,7 @@ jobs:
 
       - name: Ejecutar sync de Garmin
         env:
+          GYMCOACH_SERVICE_KEY: ${{ secrets.GYMCOACH_SERVICE_KEY }}
           # Si se pide un atleta concreto (botón "Sincronizar ahora"), se usa solo
           # ese; si no, se usa la lista completa de GARMIN_ATLETAS (comportamiento
           # normal del cron diario). El propio script decide con cuál sincronizar.
