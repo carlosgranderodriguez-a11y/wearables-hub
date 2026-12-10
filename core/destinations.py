@@ -7,6 +7,7 @@ los conectores de marca ni el resto de la lógica.
 """
 
 import json
+import os
 import sys
 
 import requests
@@ -156,6 +157,11 @@ def _payload_para_destino(destino, atleta_destino, actividad):
             # actualizar en vez de duplicar si el sync se repite.
             "origen_id": actividad.get("origen_id") or "",
         }
+        # Clave de servicio: GymCoach Pro solo acepta envíos de wearables-hub
+        # que la lleven (secret GYMCOACH_SERVICE_KEY = propiedad SERVICE_KEY de Apps Script).
+        clave = os.environ.get("GYMCOACH_SERVICE_KEY", "")
+        if clave:
+            payload["clave_servicio"] = clave
         return payload
 
     raise ValueError(f"Destino desconocido: {destino['nombre']}")
